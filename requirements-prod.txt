@@ -1,0 +1,6 @@
+# Optional production backends — install with:  pip install -r requirements-prod.txt
+sentence-transformers>=2.7   # real semantic embeddings (QF_EMBEDDER=sbert)
+chromadb>=0.5                # persistent vector store (QF_VECTOR_STORE=chroma)
+anthropic>=0.34              # Claude LLM provider (QF_LLM_PROVIDER=anthropic)
+openai>=1.30                 # OpenAI LLM provider (QF_LLM_PROVIDER=openai)
+pymongo>=4.7                 # real MongoDB executor

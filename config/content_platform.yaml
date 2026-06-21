@@ -1,0 +1,34 @@
+name: content_platform
+backend: nosql
+dialect: mongodb
+description: >
+  A blogging / content platform stored in MongoDB. Authors write posts; posts have
+  embedded tags and a comment count. Demonstrates the NoSQL backend.
+
+tables:
+  - name: authors
+    description: People who write posts (a MongoDB collection).
+    columns:
+      - {name: _id, type: ObjectId, description: Document id.}
+      - {name: name, type: string, description: Author display name.}
+      - {name: country, type: string, description: Author country., examples: [India, USA, Germany]}
+      - {name: followers, type: int, description: Number of followers.}
+
+  - name: posts
+    description: Articles published on the platform (a MongoDB collection).
+    columns:
+      - {name: _id, type: ObjectId, description: Document id.}
+      - {name: title, type: string, description: Post title.}
+      - {name: author, type: string, description: Name of the author who wrote the post.}
+      - {name: status, type: string, description: Publication status., examples: [draft, published, archived]}
+      - {name: tags, type: array, description: List of topic tags., examples: [ai, devops, python]}
+      - {name: views, type: int, description: Total view count.}
+      - {name: comments, type: int, description: Number of comments.}
+
+examples:
+  - question: How many published posts are there?
+    query: '{"collection": "posts", "operation": "count", "filter": {"status": "published"}}'
+  - question: Find the 5 most viewed posts
+    query: '{"collection": "posts", "operation": "find", "filter": {}, "limit": 5}'
+  - question: Count posts per author
+    query: '{"collection": "posts", "operation": "aggregate", "pipeline": [{"$group": {"_id": "$author", "count": {"$sum": 1}}}]}'

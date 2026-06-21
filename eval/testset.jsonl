@@ -1,0 +1,12 @@
+{"schema": "ecommerce", "question": "how many customers are there?", "expect_tables": ["customers"], "expect_value": {"column": "total", "value": 4}}
+{"schema": "ecommerce", "question": "show the 3 most expensive products", "expect_tables": ["products"], "expect_rowcount": 3, "expect_order_desc": "price"}
+{"schema": "ecommerce", "question": "list all orders", "expect_tables": ["orders"], "expect_rowcount": 4}
+{"schema": "ecommerce", "question": "how many products do we have", "expect_tables": ["products"], "expect_value": {"column": "total", "value": 5}}
+{"schema": "ecommerce", "question": "cheapest products", "expect_tables": ["products"], "expect_order_asc": "price"}
+{"schema": "hr", "question": "how many employees are there", "expect_tables": ["employees"], "expect_value": {"column": "total", "value": 5}}
+{"schema": "hr", "question": "top 3 highest paid employees", "expect_tables": ["employees"], "expect_rowcount": 3, "expect_order_desc": "salary"}
+{"schema": "hr", "question": "show all departments", "expect_tables": ["departments"], "expect_rowcount": 3}
+{"schema": "hr", "question": "lowest paid employees", "expect_tables": ["employees"], "expect_order_asc": "salary"}
+{"schema": "content_platform", "question": "how many posts are there", "expect_tables": ["posts"], "expect_value": {"column": "count", "value": 5}}
+{"schema": "content_platform", "question": "show all authors", "expect_tables": ["authors"], "expect_rowcount": 3}
+{"schema": "content_platform", "question": "list all posts", "expect_tables": ["posts"], "expect_rowcount": 5}

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queryforge"
+version = "0.1.0"
+description = "Generic natural-language to SQL & NoSQL query engine powered by RAG."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vijay Prasad" }]
+keywords = ["rag", "text-to-sql", "nl2sql", "nosql", "llm", "retrieval"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "sqlglot>=25.0",
+    "pyyaml>=6.0",
+    "mongomock>=4.1",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "streamlit>=1.33", "pandas>=2.2"]
+prod = [
+    "sentence-transformers>=2.7",
+    "chromadb>=0.5",
+    "anthropic>=0.34",
+    "openai>=1.30",
+    "pymongo>=4.7",
+]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

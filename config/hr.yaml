@@ -1,0 +1,49 @@
+name: hr
+backend: sql
+dialect: sqlite
+description: >
+  A company HR system. Employees belong to departments and have salary records and
+  performance reviews.
+
+tables:
+  - name: departments
+    description: Organizational departments.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: name, type: TEXT, description: Department name., examples: [Engineering, Sales, HR]}
+      - {name: location, type: TEXT, description: Office location., examples: [Bengaluru, London, Austin]}
+
+  - name: employees
+    description: People employed by the company.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: name, type: TEXT, description: Employee full name.}
+      - {name: department_id, type: INTEGER, description: Department they work in., references: departments.id}
+      - {name: title, type: TEXT, description: Job title., examples: [Engineer, Manager, Analyst]}
+      - {name: salary, type: REAL, description: Annual salary in USD.}
+      - {name: hire_date, type: DATE, description: Date the employee was hired.}
+      - {name: is_active, type: INTEGER, description: 1 if currently employed else 0.}
+
+  - name: reviews
+    description: Annual performance reviews for employees.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: employee_id, type: INTEGER, description: Employee being reviewed., references: employees.id}
+      - {name: year, type: INTEGER, description: Review year.}
+      - {name: rating, type: INTEGER, description: Performance rating from 1 (low) to 5 (high).}
+
+examples:
+  - question: How many active employees are there?
+    query: SELECT COUNT(*) AS total FROM employees WHERE is_active = 1
+  - question: What is the average salary by department?
+    query: >
+      SELECT d.name, AVG(e.salary) AS avg_salary FROM employees e
+      JOIN departments d ON d.id = e.department_id
+      GROUP BY d.name
+  - question: List the 5 highest paid employees
+    query: SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 5
+  - question: Which employees got a rating of 5 last year?
+    query: >
+      SELECT e.name FROM employees e
+      JOIN reviews r ON r.employee_id = e.id
+      WHERE r.rating = 5

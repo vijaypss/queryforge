@@ -1,0 +1,16 @@
+# --- QueryForge core (offline demo runs with just these) ---
+sqlglot>=25.0        # SQL parse / validate / dialect transpile
+pyyaml>=6.0          # schema specs
+mongomock>=4.1       # in-memory MongoDB for NoSQL demos (no server needed)
+numpy>=1.26          # in-memory cosine vector store
+scikit-learn>=1.4    # TF-IDF local embeddings
+pydantic>=2.6        # schema models
+
+# --- Serving / UI ---
+fastapi>=0.110       # REST API
+uvicorn[standard]>=0.29
+streamlit>=1.33      # demo UI
+pandas>=2.2          # result tables in the UI
+
+# --- Dev ---
+pytest>=8.0

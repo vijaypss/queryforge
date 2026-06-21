@@ -1,0 +1,67 @@
+name: ecommerce
+backend: sql
+dialect: sqlite
+description: >
+  An online retail store. Customers place orders containing line items that
+  reference products. Products belong to categories.
+
+tables:
+  - name: customers
+    description: People who have registered and can place orders.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: name, type: TEXT, description: Full name of the customer.}
+      - {name: email, type: TEXT, description: Contact email address.}
+      - {name: country, type: TEXT, description: Country the customer lives in., examples: [India, USA, UK]}
+      - {name: created_at, type: DATE, description: Date the account was created.}
+
+  - name: categories
+    description: Product categories such as Electronics or Apparel.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: name, type: TEXT, description: Category name., examples: [Electronics, Apparel, Home]}
+
+  - name: products
+    description: Items available for sale.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: name, type: TEXT, description: Product name.}
+      - {name: category_id, type: INTEGER, description: Category this product belongs to., references: categories.id}
+      - {name: price, type: REAL, description: Unit price in USD.}
+      - {name: stock, type: INTEGER, description: Units currently in stock.}
+
+  - name: orders
+    description: A purchase placed by a customer on a given date.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: customer_id, type: INTEGER, description: Customer who placed the order., references: customers.id}
+      - {name: status, type: TEXT, description: Order status., examples: [paid, shipped, cancelled]}
+      - {name: total, type: REAL, description: Total order value in USD.}
+      - {name: order_date, type: DATE, description: Date the order was placed.}
+
+  - name: order_items
+    description: Individual product lines within an order.
+    columns:
+      - {name: id, type: INTEGER, description: Primary key.}
+      - {name: order_id, type: INTEGER, description: Parent order., references: orders.id}
+      - {name: product_id, type: INTEGER, description: Product purchased., references: products.id}
+      - {name: quantity, type: INTEGER, description: Number of units.}
+      - {name: unit_price, type: REAL, description: Price per unit at time of sale.}
+
+examples:
+  - question: How many customers do we have?
+    query: SELECT COUNT(*) AS total FROM customers
+  - question: List the 5 most expensive products
+    query: SELECT name, price FROM products ORDER BY price DESC LIMIT 5
+  - question: What is the total revenue from shipped orders?
+    query: SELECT SUM(total) AS revenue FROM orders WHERE status = 'shipped'
+  - question: Which customers from India placed an order?
+    query: >
+      SELECT DISTINCT c.name FROM customers c
+      JOIN orders o ON o.customer_id = c.id
+      WHERE c.country = 'India'
+  - question: Top 3 products by units sold
+    query: >
+      SELECT p.name, SUM(oi.quantity) AS units FROM order_items oi
+      JOIN products p ON p.id = oi.product_id
+      GROUP BY p.name ORDER BY units DESC LIMIT 3
